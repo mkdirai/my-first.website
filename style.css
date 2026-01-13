@@ -182,10 +182,8 @@ body {
     background-image:
         radial-gradient(circle at 10% 20%, rgba(58, 134, 255, 0.12) 0%, transparent 25%),
         radial-gradient(circle at 90% 80%, rgba(0, 242, 234, 0.08) 0%, transparent 25%);
-    height: 100vh;
-    /* Fixed height for full screen app feel */
-    overflow: hidden;
-    /* Prevent body scroll, handle inside container if needed */
+    min-height: 100vh;
+    overflow-y: auto;
 }
 
 /* --- Layout --- */
@@ -194,7 +192,7 @@ body {
     max-width: 1000px;
     margin: 0 auto;
     padding: 20px;
-    height: 100%;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
@@ -265,8 +263,7 @@ body {
 
 .timetable-grid {
     flex: 1;
-    grid-template-rows: repeat(6, 1fr);
-    /* Distribute rows evenly */
+    grid-template-rows: repeat(6, minmax(var(--cell-min-height), 1fr));
 }
 
 /* Cells */
@@ -778,8 +775,7 @@ textarea:focus {
     .timetable-container {
         min-width: 100%;
         overflow-x: hidden;
-        /* Prevent scroll */
-        padding-bottom: 0;
+        padding-bottom: 20px;
     }
 
     .timetable-header,
